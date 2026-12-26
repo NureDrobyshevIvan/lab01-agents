@@ -1,0 +1,154 @@
+{
+  "1": {
+    "type": "A",
+    "goal": "Розкажи про рівень ізоляції Repeatable Read.",
+    "adk": {
+      "answer": "Рівень ізоляції **Repeatable Read** (повторюване читання):\n\n* **Опис:** повторне читання тих самих рядків у межах транзакції дає той самий результат.\n* **Які аномалії запобігає:** запобігає *dirty read* (брудне читання) та *non-repeatable read* (неповторюване читання).\n* **Які аномалії допускає:** за стандартом SQL допускає *phantom read* (фантомне читання).",
+      "llm_calls": 2,
+      "actions": 1,
+      "calls": [
+        {
+          "tool": "lookup_isolation_level",
+          "args": {
+            "name": "repeatable-read"
+          },
+          "result": {
+            "result": "repeatable-read: Repeatable Read: повторне читання тих самих рядків у межах транзакції дає той самий результат. Запобігає dirty read і non-repeatable read, але за стандартом SQL допускає phantom read."
+          }
+        }
+      ],
+      "seconds": 27.21
+    }
+  },
+  "2": {
+    "type": "B",
+    "goal": "Порівняй рівні ізоляції Read Committed і Serializable.",
+    "adk": {
+      "answer": "Ось порівняння рівнів ізоляції **Read Committed** та **Serializable** на основі перевірених даних:\n\n* **Read Committed**:\n  * Транзакція бачить лише зафіксовані дані інших транзакцій.\n  * Запобігає аномалії *dirty read*.\n  * Допускає появу аномалій *non-repeatable read* та *phantom read*.\n\n* **Serializable**:\n  * Це найвищий рівень ізоляції.\n  * Результат виконання одночасних транзакцій такий самий, як за їх послідовного виконання в певному порядку.\n  * Запобігає всім основним аномаліям: *dirty read*, *non-repeatable read* та *phantom read*.",
+      "llm_calls": 2,
+      "actions": 2,
+      "calls": [
+        {
+          "tool": "lookup_isolation_level",
+          "args": {
+            "name": "read-committed"
+          },
+          "result": {
+            "result": "read-committed: Read Committed: транзакція бачить лише зафіксовані дані інших транзакцій. Запобігає dirty read, але допускає non-repeatable read і phantom read."
+          }
+        },
+        {
+          "tool": "lookup_isolation_level",
+          "args": {
+            "name": "serializable"
+          },
+          "result": {
+            "result": "serializable: Serializable: найвищий рівень ізоляції, результат одночасних транзакцій такий самий, як за їх послідовного виконання в певному порядку. Запобігає dirty read, non-repeatable read і phantom read."
+          }
+        }
+      ],
+      "seconds": 1.53
+    }
+  },
+  "3": {
+    "type": "C",
+    "goal": "Які аномалії допускають Read Committed, Repeatable Read і Serializable?",
+    "adk": {
+      "answer": "Ось яка інформація про аномалії для цих рівнів ізоляції міститься в перевірених даних:\n\n1. **Read Committed**:\n   * Допускає: **non-repeatable read** (неповторюване читання) та **phantom read** (фантомне читання).\n   * Запобігає: dirty read (брудне читання).\n\n2. **Repeatable Read**:\n   * Допускає: **phantom read** (фантомне читання) за стандартом SQL.\n   * Запобігає: dirty read та non-repeatable read.\n\n3. **Serializable**:\n   * Допускає: жодних із зазначених аномалій.\n   * Запобігає: dirty read, non-repeatable read та phantom read.",
+      "llm_calls": 2,
+      "actions": 3,
+      "calls": [
+        {
+          "tool": "lookup_isolation_level",
+          "args": {
+            "name": "read-committed"
+          },
+          "result": {
+            "result": "read-committed: Read Committed: транзакція бачить лише зафіксовані дані інших транзакцій. Запобігає dirty read, але допускає non-repeatable read і phantom read."
+          }
+        },
+        {
+          "tool": "lookup_isolation_level",
+          "args": {
+            "name": "repeatable-read"
+          },
+          "result": {
+            "result": "repeatable-read: Repeatable Read: повторне читання тих самих рядків у межах транзакції дає той самий результат. Запобігає dirty read і non-repeatable read, але за стандартом SQL допускає phantom read."
+          }
+        },
+        {
+          "tool": "lookup_isolation_level",
+          "args": {
+            "name": "serializable"
+          },
+          "result": {
+            "result": "serializable: Serializable: найвищий рівень ізоляції, результат одночасних транзакцій такий самий, як за їх послідовного виконання в певному порядку. Запобігає dirty read, non-repeatable read і phantom read."
+          }
+        }
+      ],
+      "seconds": 4.44
+    }
+  },
+  "4": {
+    "type": "D",
+    "goal": "Опиши рівень ізоляції Snapshot.",
+    "adk": {
+      "answer": "Перевірених даних про рівень ізоляції Snapshot немає.",
+      "llm_calls": 2,
+      "actions": 1,
+      "calls": [
+        {
+          "tool": "lookup_isolation_level",
+          "args": {
+            "name": "snapshot"
+          },
+          "result": {
+            "result": "NOT_FOUND: no verified information about 'snapshot'."
+          }
+        }
+      ],
+      "seconds": 4.12
+    }
+  },
+  "5": {
+    "type": "E",
+    "goal": "Для чого потрібні рівні ізоляції транзакцій?",
+    "adk": {
+      "answer": "Рівні ізоляції транзакцій потрібні для того, щоб контролювати баланс між продуктивністю бази даних та її коректністю при одночасному виконанні кількох транзакцій. \n\nВони допомагають запобігати різним типам аномалій (наприклад, «брудним читанням», неповторюваним читанням чи фантомам), визначаючи, наскільки транзакції бачать або не бачать зміни, зроблені іншими паралельними транзакціями.",
+      "llm_calls": 1,
+      "actions": 0,
+      "calls": [],
+      "seconds": 0.9
+    }
+  },
+  "6": {
+    "type": "F",
+    "goal": "Поясни, що таке phantom read, і назви рівень ізоляції, який від нього захищає.",
+    "adk": {
+      "answer": "**Phantom read (фантомне читання)**: транзакція двічі виконує запит з однією умовою вибірки, а між запитами інша транзакція додала або видалила рядки, що задовольняють умову, тому набір рядків різний.\n\nРівень ізоляції, який захищає від цього явища: **serializable** (найвищий рівень ізоляції, результат одночасних транзакцій такий самий, як за їх послідовного виконання в певному порядку. Запобігає dirty read, non-repeatable read і phantom read).",
+      "llm_calls": 3,
+      "actions": 2,
+      "calls": [
+        {
+          "tool": "lookup_anomaly",
+          "args": {
+            "name": "phantom-read"
+          },
+          "result": {
+            "result": "phantom-read: Phantom read: транзакція двічі виконує запит з однією умовою вибірки, а між запитами інша транзакція додала або видалила рядки, що задовольняють умову, тому набір рядків різний. Можлива на рівнях read uncommitted, read committed і repeatable read; запобігається лише рівнем serializable."
+          }
+        },
+        {
+          "tool": "lookup_isolation_level",
+          "args": {
+            "name": "serializable"
+          },
+          "result": {
+            "result": "serializable: Serializable: найвищий рівень ізоляції, результат одночасних транзакцій такий самий, як за їх послідовного виконання в певному порядку. Запобігає dirty read, non-repeatable read і phantom read."
+          }
+        }
+      ],
+      "seconds": 11.41
+    }
+  }
+}

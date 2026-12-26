@@ -1,0 +1,29 @@
+{
+  "goal": "Опиши рівень ізоляції Snapshot.",
+  "stop_reason": "finish",
+  "steps": 2,
+  "llm_calls": 2,
+  "final_answer": "Інформація про рівень ізоляції Snapshot відсутня у перевірених джерелах.",
+  "trace": [
+    {
+      "step": 1,
+      "action": "lookup_isolation_level",
+      "arguments": {
+        "name": "snapshot"
+      },
+      "decision_summary": "Need to fetch verified information about the Snapshot isolation level.",
+      "observation": "NOT_FOUND: no verified information about 'snapshot'.",
+      "seconds": 1.2
+    },
+    {
+      "step": 2,
+      "action": "finish",
+      "arguments": {
+        "answer": "Інформація про рівень ізоляції Snapshot відсутня у перевірених джерелах."
+      },
+      "decision_summary": "Оскільки інформацію про рівень ізоляції не знайдено, завершуємо роботу з відповідним повідомленням.",
+      "observation": null,
+      "seconds": 0.69
+    }
+  ]
+}

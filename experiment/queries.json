@@ -1,0 +1,8 @@
+[
+  {"id": 1, "type": "A", "goal": "Розкажи про рівень ізоляції Repeatable Read."},
+  {"id": 2, "type": "B", "goal": "Порівняй рівні ізоляції Read Committed і Serializable."},
+  {"id": 3, "type": "C", "goal": "Які аномалії допускають Read Committed, Repeatable Read і Serializable?"},
+  {"id": 4, "type": "D", "goal": "Опиши рівень ізоляції Snapshot."},
+  {"id": 5, "type": "E", "goal": "Для чого потрібні рівні ізоляції транзакцій?"},
+  {"id": 6, "type": "F", "goal": "Поясни, що таке phantom read, і назви рівень ізоляції, який від нього захищає."}
+]
